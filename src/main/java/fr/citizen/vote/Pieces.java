@@ -7,7 +7,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/** Donne des PO sous forme de pièces physiques de Citizen Economy (platine 1000, or 100, argent 10, bronze 1). */
+/** Donne des écus sous forme de pièces physiques de Citizen Economy (platine 1000, or 100, argent 10, bronze 1). */
 public final class Pieces {
     private Pieces() {}
 
@@ -22,7 +22,7 @@ public final class Pieces {
     public static boolean donner(ServerPlayer p, int po) {
         if (po <= 0) return true;
         if (!economieDisponible()) {
-            CitizenVote.LOGGER.warn("[CitizenVote] Citizen Economy absent : impossible de donner {} PO à {}", po, p.getGameProfile().getName());
+            CitizenVote.LOGGER.warn("[CitizenVote] Citizen Economy absent : impossible de donner {} écus à {}", po, p.getGameProfile().getName());
             return false;
         }
         int reste = po;
