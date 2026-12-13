@@ -28,9 +28,9 @@ public final class VoteConfig {
     public int verificationAutoMinutes = 10;
 
     // ---- Récompense en pièces (Citizen Economy) ----
-    /** PO donnés pour un vote (pièces physiques de citizeneconomy). */
+    /** Écus donnés pour un vote (pièces physiques de citizeneconomy). */
     public int recompensePO = 10;
-    /** Maximum de PO gagnés par les votes, par joueur et par jour (heure de Paris). 0 = pas de limite. */
+    /** Maximum d'écus gagnés par les votes, par joueur et par jour (heure de Paris). 0 = pas de limite. */
     public int plafondPOParJour = 10;
 
     // ---- Discord ----
@@ -46,7 +46,7 @@ public final class VoteConfig {
     public int discordCouleur = 0xC9A227;
 
     // ---- Récompenses : commandes lancées par la console, {player} = pseudo, {site} = nom du site ----
-    /** Commandes en plus des PO (lancées seulement quand des PO sont donnés). */
+    /** Commandes en plus des écus (lancées seulement quand des écus sont donnés). */
     public List<String> recompenses = new ArrayList<>();
 
     public int versionConfig = 0;

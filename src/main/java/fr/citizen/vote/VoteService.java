@@ -190,7 +190,7 @@ public final class VoteService {
         String nom = p.getGameProfile().getName();
         VoteData.Joueur j = VoteData.enregistrer(p.getUUID(), nom, site);
 
-        // Récompense : PO en pièces Citizen Economy, plafonnés par jour
+        // Récompense : écus en pièces Citizen Economy, plafonnés par jour
         int po = VoteData.accorderPO(p.getUUID(), nom, Math.max(0, c.recompensePO), c.plafondPOParJour);
         if (po > 0) {
             Pieces.donner(p, po);
@@ -204,10 +204,10 @@ public final class VoteService {
                     CitizenVote.LOGGER.warn("[CitizenVote] Commande de récompense en erreur « {} » : {}", line, e.getMessage());
                 }
             }
-            p.sendSystemMessage(msg("Merci pour ton vote sur " + site.nom + " ! Tu reçois " + po + " PO.", ChatFormatting.GREEN));
+            p.sendSystemMessage(msg("Merci pour ton vote sur " + site.nom + " ! Tu reçois " + fr.citizen.vote.Monnaie.ecus(po) + ".", ChatFormatting.GREEN));
         } else {
             p.sendSystemMessage(msg("Merci pour ton vote sur " + site.nom + " ! Tu as déjà reçu tes "
-                    + c.plafondPOParJour + " PO du jour : reviens demain pour une nouvelle récompense.", ChatFormatting.YELLOW));
+                    + fr.citizen.vote.Monnaie.ecus(c.plafondPOParJour) + " du jour : reviens demain pour une nouvelle récompense.", ChatFormatting.YELLOW));
         }
         p.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 1.0f, 1.0f);
 
@@ -216,7 +216,7 @@ public final class VoteService {
                     .append(Component.literal(nom).withStyle(ChatFormatting.GOLD))
                     .append(Component.literal(" a voté pour le serveur sur ").withStyle(ChatFormatting.YELLOW))
                     .append(Component.literal(site.nom).withStyle(ChatFormatting.GOLD))
-                    .append(Component.literal(po > 0 ? " (+" + po + " PO) ! " : " ! ").withStyle(ChatFormatting.YELLOW))
+                    .append(Component.literal(po > 0 ? " (+" + fr.citizen.vote.Monnaie.ecus(po) + ") ! " : " ! ").withStyle(ChatFormatting.YELLOW))
                     .append(bouton("[Voter aussi]", ChatFormatting.GREEN, new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/vote"),
                             "Ouvre le menu de vote"));
             for (ServerPlayer other : server.getPlayerList().getPlayers())
@@ -250,7 +250,7 @@ public final class VoteService {
                 .append(Component.literal("Soutiens " + VoteConfig.get().nomServeur + " : " + dispo
                         + (dispo > 1 ? " votes disponibles" : " vote disponible")
                         + (VoteData.poRestantAujourdhui(p.getUUID(), VoteConfig.get().plafondPOParJour) > 0
-                            ? " (" + VoteConfig.get().recompensePO + " PO à gagner) ! " : " ! ")).withStyle(ChatFormatting.YELLOW))
+                            ? " (" + fr.citizen.vote.Monnaie.ecus(VoteConfig.get().recompensePO) + " à gagner) ! " : " ! ")).withStyle(ChatFormatting.YELLOW))
                 .append(bouton("[/vote]", ChatFormatting.GREEN, new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/vote"),
                         "Ouvre le menu de vote")));
     }

@@ -6,7 +6,7 @@ Les joueurs n'ont rien à installer : ça marche aussi pour les joueurs console 
 ## Ce que ça fait
 - `/vote` : menu dans le chat avec un bouton **[➜ VOTER]** par site (ouvre la page de vote) + le lien en clair pour les joueurs console.
 - Vérification **automatique** du vote (toutes les 30 s pendant 10 min après `/vote`), ou bouton **[✔ J'ai voté]** (`/vote verifier`).
-- Récompense : **10 PO** en pièces Citizen Economy par vote, **10 PO maximum par jour** et par joueur (`/vote admin po <par vote> <max par jour>`).
+- Récompense : **10 écus** en pièces Citizen Economy par vote, **10 écus maximum par jour** et par joueur (`/vote admin po <par vote> <max par jour>`).
 - Annonce dans le chat : « X a voté pour le serveur sur Top-Serveurs ! [Voter aussi] ».
 - **Annonce Discord** dans **#🗳️-vote**, postée par le **bot de Citizen Discord** (même token). Le compte Discord du joueur est mentionné grâce à la whitelist (`/pseudo`). Webhook possible en secours.
 - `/vote top` (classement du mois), `/vote stats`, rappels à la connexion et toutes les 60 min.

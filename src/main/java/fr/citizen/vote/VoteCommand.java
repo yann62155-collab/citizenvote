@@ -64,7 +64,7 @@ public final class VoteCommand {
                                     ok(ctx, "Bot Citizen Discord : " + (DiscordWebhook.tokenBotCitizen() != null ? "token trouvé ✔" : "introuvable ✖ (Citizen Discord installé et configuré ?)"));
                                     ok(ctx, "Salon : " + c.discordSalonId + (c.discordViaBotCitizen ? "" : " (désactivé)"));
                                     ok(ctx, "Webhook de secours : " + (c.discordWebhook.isBlank() ? "aucun" : "oui"));
-                                    ok(ctx, "Récompense : " + c.recompensePO + " PO par vote, " + (c.plafondPOParJour > 0 ? c.plafondPOParJour + " PO max par jour" : "sans limite")
+                                    ok(ctx, "Récompense : " + fr.citizen.vote.Monnaie.ecus(c.recompensePO) + " par vote, " + (c.plafondPOParJour > 0 ? fr.citizen.vote.Monnaie.ecus(c.plafondPOParJour) + " max par jour" : "sans limite")
                                             + (Pieces.economieDisponible() ? "" : " — ✖ Citizen Economy absent !"));
                                     return 1;
                                 }))
@@ -131,7 +131,7 @@ public final class VoteCommand {
                                                     c.recompensePO = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "parVote");
                                                     c.plafondPOParJour = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "maxParJour");
                                                     VoteConfig.save();
-                                                    ok(ctx, c.recompensePO + " PO par vote, " + (c.plafondPOParJour > 0 ? c.plafondPOParJour + " PO max par jour." : "sans limite."));
+                                                    ok(ctx, fr.citizen.vote.Monnaie.ecus(c.recompensePO) + " par vote, " + (c.plafondPOParJour > 0 ? fr.citizen.vote.Monnaie.ecus(c.plafondPOParJour) + " max par jour." : "sans limite."));
                                                     return 1;
                                                 }))))
                         .then(Commands.literal("diagnostic")

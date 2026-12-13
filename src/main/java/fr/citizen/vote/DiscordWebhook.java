@@ -79,7 +79,7 @@ public final class DiscordWebhook {
         t.append("🗳️ **").append(joueur).append("**");
         if (id != null) t.append(" (<@").append(id).append(">)");
         t.append(" vient de voter pour **").append(c.nomServeur).append("** sur **").append(site.nom).append("** !");
-        if (po > 0) t.append(" 💰 **+").append(po).append(" PO**");
+        if (po > 0) t.append(" 💰 **+").append(fr.citizen.vote.Monnaie.ecus(po)).append("**");
         t.append("\n📊 Ses votes ce mois : **").append(ceMois).append("** · Votes du serveur ce mois : **").append(serveurMois).append("**");
         t.append("\n👉 Vote toi aussi : `/vote` en jeu");
         if (site.url != null && !site.url.isBlank()) t.append(" ou <").append(site.url).append(">");
@@ -121,7 +121,7 @@ public final class DiscordWebhook {
         JsonObject embed = new JsonObject();
         embed.addProperty("title", (test ? "🧪 [TEST] " : "🗳️ ") + "Nouveau vote pour " + c.nomServeur + " !");
         embed.addProperty("description", "**" + joueur + "** vient de voter sur **" + site.nom + "**."
-                + (po > 0 ? "\n💰 Récompense : **+" + po + " PO**" : ""));
+                + (po > 0 ? "\n💰 Récompense : **+" + fr.citizen.vote.Monnaie.ecus(po) + "**" : ""));
         if (site.url != null && !site.url.isBlank()) embed.addProperty("url", site.url);
         embed.addProperty("color", c.discordCouleur);
         embed.addProperty("timestamp", Instant.now().toString());

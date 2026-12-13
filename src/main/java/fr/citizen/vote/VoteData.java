@@ -22,7 +22,7 @@ public final class VoteData {
         /** type du site -> date du dernier vote (ms) */
         public Map<String, Long> dernierVote = new HashMap<>();
 
-        /** "2026-11-15" -> PO reçus ce jour-là grâce aux votes */
+        /** "2026-11-15" -> écus reçus ce jour-là grâce aux votes */
         public Map<String, Integer> poJour = new HashMap<>();
 
         /** type du site -> nombre de votes du mois vu dans le classement du site (référence pour détecter un nouveau vote) */
@@ -87,7 +87,7 @@ public final class VoteData {
         return java.time.LocalDate.now(java.time.ZoneId.of("Europe/Paris")).toString();
     }
 
-    /** PO restant à gagner aujourd'hui. */
+    /** Écus restant à gagner aujourd'hui. */
     public static synchronized int poRestantAujourdhui(UUID id, int plafond) {
         if (plafond <= 0) return Integer.MAX_VALUE;
         Joueur j = joueurs.get(id.toString());
@@ -95,7 +95,7 @@ public final class VoteData {
         return Math.max(0, plafond - deja);
     }
 
-    /** Réserve les PO du vote en respectant le plafond du jour. @return PO à donner (0 si plafond atteint) */
+    /** Réserve les écus du vote en respectant le plafond du jour. @return écus à donner (0 si plafond atteint) */
     public static synchronized int accorderPO(UUID id, String nom, int voulu, int plafond) {
         Joueur j = get(id, nom);
         if (j.poJour == null) j.poJour = new HashMap<>();
